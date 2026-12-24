@@ -33,14 +33,14 @@ export const metadata = {
   authors: [{ name: "Rana Talha", url: "https://github.com/Talha5t5" }],
   creator: "Rana Talha",
   openGraph: {
-    title: "Rana Talha| Portfolio",
+    title: "Rana Talha | Portfolio",
     description:
       "Full stack mobile and web developer. React Native, Next.js and Node.js, with 25+ apps built and 7 live on Google Play.",
     url: "https://my-portfolio-wine-omega-55.vercel.app/",
-    siteName: "Rana TalhaPortfolio",
+    siteName: "Rana Talha Portfolio",
     images: [
       {
-        url: "https://my-portfolio-wine-omega-55.vercel.app/image2.png",
+        url: "https://my-portfolio-wine-omega-55.vercel.app/og-rana-talha.png",
         width: 1200,
         height: 630,
         alt: "Rana Talha Portfolio",
@@ -48,6 +48,11 @@ export const metadata = {
     ],
     locale: "en_US",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Rana Talha | Portfolio",
+    images: ["https://my-portfolio-wine-omega-55.vercel.app/og-rana-talha.png"],
   },
   description: "Rana Talha — full stack mobile and web developer. React Native, Next.js and Node.js, with 25+ apps built and 7 live on Google Play.",
 };
