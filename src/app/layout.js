@@ -1,10 +1,15 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Hanken_Grotesk, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@vercel/analytics/next"
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
+});
+
+const hanken = Hanken_Grotesk({
+  variable: "--font-hanken",
   subsets: ["latin"],
 });
 
@@ -14,9 +19,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Talha Jabbar  | Portfolio",
+  title: "Rana Talha | Portfolio",
   keywords: [
-    "Talha Jabbar ",
+    "Rana Talha",
     "Portfolio",
     "Mobile App Developer",
     "React Native Expert", 
@@ -25,35 +30,35 @@ export const metadata = {
      "Cross-Platform Developer", 
      "Problem Solver"
   ],
-  authors: [{ name: "Talha Jabbar ", url: "https://github.com  /Talha5t5" }],
-  creator: "Talha Jabbar ",
+  authors: [{ name: "Rana Talha", url: "https://github.com/Talha5t5" }],
+  creator: "Rana Talha",
   openGraph: {
-    title: "Talha Jabbar | Portfolio",
+    title: "Rana Talha| Portfolio",
     description:
-      "Full Stack Developer specializing in Next.js, TypeScript, MongoDB, and AWS cloud services.",
-    url: "https://portfolio-react-two.vercel.app/",
-    siteName: "Talha Jabbar Portfolio",
+      "Full stack mobile and web developer. React Native, Next.js and Node.js, with 7 apps live on Google Play.",
+    url: "https://my-portfolio-wine-omega-55.vercel.app/",
+    siteName: "Rana TalhaPortfolio",
     images: [
       {
-        url: "https://portfolio-react-two.vercel.app/og-image.png",
+        url: "https://my-portfolio-wine-omega-55.vercel.app/image2.png",
         width: 1200,
         height: 630,
-        alt: "Talha Jabbar  Portfolio",
+        alt: "Rana Talha Portfolio",
       },
     ],
     locale: "en_US",
     type: "website",
   },
-  description: "Generated in next by Talha Jabbar ",
+  description: "Rana Talha — full stack mobile and web developer. React Native, Next.js and Node.js, with 7 apps live on Google Play.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${bricolage.variable} ${hanken.variable} ${geistMono.variable} antialiased`}
       >
-       <Toaster position="top-right" />
+       <Toaster position="top-right" theme="light" />
         {children}
         <Analytics />
       </body>

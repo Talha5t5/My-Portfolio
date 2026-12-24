@@ -1,226 +1,151 @@
+import { ArrowUpRight, Github } from 'lucide-react';
+import AppIcon from './AppIcon';
+import { projects } from '../data/site';
 
-import React from 'react';
-import { Github, Code } from 'lucide-react';
+const apps = projects.filter((p) => p.category === 'Google Play App');
+const pastApps = projects.filter((p) => p.category === 'Past App');
+const web = projects.filter((p) => p.category === 'Website' || p.category === 'Web Application');
+const openSource = projects.filter((p) => p.category === 'Open Source');
 
-const Projects = () => {
-  const projects = [
-    {
-      title: "Slipy Sales",
-      description: "Comprehensive sales management application for tracking transactions and inventory.",
-      technologies: ["React Native", "Node.js", "MongoDB", "Express"],
-      category: "Mobile App",
-      links: { live: "https://github.com/Talha5t5" }
-    },
-    {
-      title: "Slipy Connect",
-      description: "Social networking and communication platform for seamless connectivity.",
-      technologies: ["React Native", "Socket.io", "Node.js", "Firebase"],
-      category: "Mobile App",
-      links: { live: "https://github.com/Talha5t5" }
-    },
-    {
-      title: "Event Planner",
-      description: "All-in-one event management tool for planning, tracking, and coordinating events.",
-      technologies: ["React Native", "Context API", "Firebase"],
-      category: "Mobile App",
-      links: { live: "https://github.com/Talha5t5" }
-    },
-    {
-      title: "Culinara",
-      description: "Recipe and culinary discovery app featuring a rich database of food items.",
-      technologies: ["React Native", "REST API", "Redux"],
-      category: "Mobile App",
-      links: { live: "https://github.com/Talha5t5" }
-    },
-    {
-      title: "Spendly",
-      description: "Personal finance and expense tracking app for budget management.",
-      technologies: ["React Native", "PostgreSQL", "Node.js"],
-      category: "Mobile App",
-      links: { live: "https://github.com/Talha5t5" }
-    },
-    {
-      title: "Voice SMS Voice To Text",
-      description: "Android app that captures your voice, converts it to text, and sends it as SMS.",
-      technologies: ["React Native", "Voice Recognition", "SMS API"],
-      category: "Mobile App",
-      links: {
-        live: "https://play.google.com/store/apps/details?id=com.createmessagebyvoice.voicenotes.aivoice"
-      }
-    },
-    {
-      title: "Restaurant Menu",
-      description: "Web app showcasing a dynamic restaurant menu with item filtering and responsive design.",
-      technologies: ["React.js", "HTML", "CSS", "JavaScript"],
-      category: "Web Application",
-      links: {
-        live: "https://restaurant-menu-navy-six.vercel.app/"
-      }
-    },
-    {
-      title: "Product Pedia",
-      description: "Online encyclopedia of products with search and QR code categorization features.",
-      technologies: ["React Native", "Node js", "Express", "MongoDB", "QrCode"],
-      category: "Mobile App",
-      links: {
-        live: "https://github.com/Talha5t5/ProductPedia"
-      }
-    },
-    {
-      title: "Campus Community",
-      description: "Community platform for students to post, share, and collaborate on campus events.",
-      technologies: ["React Native", "Node js", "Express", "MongoDB"],
-      category: "Mobile App",
-      links: {
-        live: "https://github.com/Talha5t5/Campus-Community"
-      }
-    },
-    {
-      title: "Vantage Cad Services",
-      description: "Company website for Vantage CAD Services with portfolio and contact forms.",
-      technologies: ["Wordpress","HTML", "CSS", "JavaScript"],
-      category: "Website",
-      links: {
-        live: "https://vantagecadservices.com/"
-      }
-    },
-    {
-      title: "Headgear Hub",
-      description: "E-commerce storefront for custom headgear with product galleries and checkout flow.",
-      technologies: ["React.js", "HTML", "CSS", "JavaScript"],
-      category: "Web Application",
-      links: {
-        live: "https://headgear-hub.vercel.app/"
-      }
-    },
-    {
-      title: "Qari Sahab",
-      description: "Mobile app for Quran recitation and playback, with bookmarking and audio controls.",
-      technologies: ["React Native", "Audio APIs"],
-      category: "Mobile App",
-      links: {
-        live: "https://github.com/Talha5t5/QariSahabApp"
-      }
-    },
-    {
-      title: "Land Area Calculator by GPS",
-      description: "GPS-based land measurement tool that calculates area from mapped coordinates.",
-      technologies: ["React Native", "Geolocation API"],
-      category: "Mobile App",
-      links: {
-        live: "https://github.com/Talha5t5/Land-Area-Calculator-by-GPS"
-      }
-    },
-    {
-      title: "Influencers Hub",
-      description: "Platform for connecting brands with influencers for marketing campaigns.",
-      technologies: ["React Native", "Node.js", "Express", "MongoDB"],
-      category: "Mobile App",
-      links: { live: "https://github.com/Talha5t5" }
-    },
-    {
-      title: "Slipy Retail",
-      description: "Retail management solution for inventory tracking and customer sales points.",
-      technologies: ["React Native", "Node.js", "Express", "MongoDB"],
-      category: "Mobile App",
-      links: { live: "https://github.com/Talha5t5" }
-    },
-    {
-      title: "Vyntril",
-      description: "A CMS-powered site for Vyntril with high-performance optimization.",
-      technologies: ["WordPress"],
-      category: "Website",
-      links: {
-        live: "https://vyntril.com/"
-      }
-    }
-  ];
+const packageId = (url) => new URL(url).searchParams.get('id');
+const host = (url) => new URL(url).host.replace(/^www\./, '');
 
-
-  const categories = [...new Set(projects.map(project => project.category))];
-
+function Tags({ items }) {
   return (
-    <section id="projects" className="py-20">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="bg-gradient-to-r from-blue-300 to-indigo-300 bg-clip-text text-transparent">
-              Featured Projects
-            </span>
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-indigo-600 mx-auto mb-6"></div>
-          <p className="text-gray-400 max-w-2xl mx-auto">
-            Here are some of the projects I've worked on, showcasing my skills in full-stack development
+    <ul className="flex flex-wrap gap-1.5">
+      {items.map((t) => (
+        <li key={t} className="rounded-full border border-line bg-paper px-2.5 py-0.5 text-xs font-medium text-soft">
+          {t}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default function Projects() {
+  return (
+    <section id="projects" className="border-t border-line bg-surface">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+        <div className="max-w-2xl">
+          <h2 className="text-4xl font-extrabold text-ink sm:text-5xl">{apps.length} apps on Google Play</h2>
+          <p className="mt-4 text-lg leading-relaxed text-soft">
+            Each one is published and installable. The package ID is listed so you can check it yourself.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
-            <div key={index} className="pro-card overflow-hidden group">
-              <div className="p-6">
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center">
-                      <Code className="text-white" size={20} />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-semibold text-white group-hover:text-blue-400 transition-colors">
-                        {project.title}
-                      </h3>
-                      <span className="text-xs text-blue-300 bg-blue-400/10 px-2 py-1 rounded-full">
-                        {project.category}
-                      </span>
-                    </div>
+        <ul className="mt-12 divide-y divide-line border-y border-line">
+          {apps.map((app) => (
+            <li key={app.title}>
+              <a
+                href={app.links.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group grid items-center gap-x-6 gap-y-3 py-5 transition-colors hover:bg-paper/60 sm:px-3 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.6fr)_auto]"
+              >
+                <div className="flex items-center gap-4">
+                  <AppIcon title={app.title} size={52} />
+                  <div className="min-w-0">
+                    <h3 className="text-lg font-bold leading-tight text-ink">{app.title}</h3>
+                    <p className="mt-1 truncate font-mono text-xs text-soft">{packageId(app.links.live)}</p>
                   </div>
-                  {project.links && (
-                    <div className="flex space-x-2">
-                      {project.links.live && (
-                        <a href={project.links.live} target="_blank" rel="noopener noreferrer" 
-                           className="text-gray-400 hover:text-white transition-colors">
-                          <Github size={20} />
-                        </a>
-                      )}
-                    </div>
-                  )}
                 </div>
-                
-                <p className="text-gray-300 mb-4 leading-relaxed">
-                  {project.description}
-                </p>
-                
-                <div className="flex flex-wrap gap-2">
-                  {project.technologies.map((tech, techIndex) => (
-                    <span key={techIndex} className="text-xs bg-slate-700/50 text-gray-300 px-3 py-1 rounded-full border border-slate-600/50">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                {project.links && (
-                  <div className="mt-4 pt-4 border-t border-slate-700/50">
-                    <div className="flex space-x-4">
-                      {project.links.live && (
-                        <a href={project.links.live} target="_blank" rel="noopener noreferrer" 
-                           className="text-blue-300 hover:text-blue-200 transition-colors text-sm font-medium">
-                          View Live →
-                        </a>
-                      )}
-                      {project.links.website && (
-                        <a href={project.links.website} target="_blank" rel="noopener noreferrer" 
-                           className="text-indigo-300 hover:text-indigo-200 transition-colors text-sm font-medium">
-                          Website →
-                        </a>
-                      )}
-                    </div>
+                <div>
+                  <p className="text-[15px] leading-relaxed text-ink/80">{app.description}</p>
+                  <div className="mt-2.5">
+                    <Tags items={app.technologies} />
                   </div>
-                )}
-              </div>
-            </div>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-cobalt">
+                  Open on Google Play
+                  <ArrowUpRight size={16} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </span>
+              </a>
+            </li>
           ))}
+        </ul>
+
+        <h3 className="mt-16 text-2xl font-bold text-ink">Earlier apps: the Slipy suite</h3>
+        <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-soft">
+          Four React Native apps I built at Slipy in 2025. They are no longer listed on Google Play.
+        </p>
+        <ul className="mt-6 grid gap-x-12 border-t border-line md:grid-cols-2">
+          {pastApps.map((app) => (
+            <li key={app.title} className="flex items-start gap-4 border-b border-line py-5">
+              <AppIcon title={app.title} size={44} />
+              <div>
+                <h4 className="font-display text-lg font-bold leading-tight text-ink">{app.title}</h4>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-ink/80">{app.description}</p>
+                <div className="mt-2.5">
+                  <Tags items={app.technologies} />
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div id="web" className="border-t border-line bg-paper">
+        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+          <div className="max-w-2xl">
+            <h2 className="text-4xl font-extrabold text-ink sm:text-5xl">{web.length} websites and web apps</h2>
+            <p className="mt-4 text-lg leading-relaxed text-soft">
+              Client sites and web apps built with Next.js and React, with server-side rendering, SEO and
+              the APIs behind them. Every one opens at the address shown.
+            </p>
+          </div>
+
+          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {web.map((site) => (
+              <li key={site.title}>
+                <a
+                  href={site.links.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-shadow hover:shadow-[0_20px_40px_-24px_rgb(16_22_47/0.5)]"
+                >
+                  <div className="flex items-center gap-1.5 border-b border-line px-4 py-3">
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+                    <span className="ml-2 min-w-0 flex-1 truncate rounded-full bg-paper px-3 py-1 font-mono text-xs text-soft">
+                      {host(site.links.live)}
+                    </span>
+                    <ArrowUpRight size={16} aria-hidden="true" className="shrink-0 text-cobalt transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="text-xl font-bold text-ink">{site.title}</h3>
+                    <p className="mt-2 flex-1 text-[15px] leading-relaxed text-ink/80">{site.description}</p>
+                    <div className="mt-4">
+                      <Tags items={site.technologies} />
+                    </div>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <h3 className="mt-20 text-2xl font-bold text-ink">Full stack projects on GitHub</h3>
+          <ul className="mt-6 grid gap-x-12 border-t border-line md:grid-cols-2">
+            {openSource.map((repo) => (
+              <li key={repo.title} className="border-b border-line">
+                <a href={repo.links.live} target="_blank" rel="noopener noreferrer" className="group block py-5">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h4 className="font-display text-lg font-bold text-ink group-hover:text-cobalt">{repo.title}</h4>
+                    <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs text-soft group-hover:text-cobalt">
+                      <Github size={14} aria-hidden="true" />
+                      {new URL(repo.links.live).pathname.slice(1)}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-ink/80">{repo.description}</p>
+                  <div className="mt-2.5">
+                    <Tags items={repo.technologies} />
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
   );
-};
-
-export default Projects;
+}

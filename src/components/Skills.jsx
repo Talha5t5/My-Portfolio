@@ -1,295 +1,54 @@
-"use client";
-import React, { useState, useEffect, useMemo } from 'react';
-import { Code2, Database, Cloud, Wrench, Smartphone, Award, TrendingUp, Zap } from 'lucide-react';
+import { GraduationCap, MapPin } from 'lucide-react';
+import { skillGroups, education, profile } from '../data/site';
 
-const Skills = () => {
-  const [hoveredSkill, setHoveredSkill] = useState(null);
-  const [animateOnMount, setAnimateOnMount] = useState(false);
-
-  const backgroundParticles = useMemo(
-    () =>
-      Array.from({ length: 50 }, (_, i) => ({
-        id: i,
-        left: (i * 37) % 100,
-        top: (i * 53) % 100,
-        delay: ((i % 10) * 0.2).toFixed(1),
-        duration: (2.2 + (i % 5) * 0.45).toFixed(2),
-      })),
-    []
-  );
-
-  useEffect(() => {
-    setAnimateOnMount(true);
-  }, []);
-
-  const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const skillCategories = [
-    {
-      title: "Web Development",
-      icon: Code2,
-      color: "from-cyan-500 to-blue-500",
-      skills: [
-        { name: "React.js", level: 90, color: "bg-gradient-to-r from-cyan-400 to-blue-500" },
-        { name: "JavaScript", level: 85, color: "bg-gradient-to-r from-yellow-400 to-orange-500" },
-        { name: "HTML5", level: 95, color: "bg-gradient-to-r from-orange-400 to-red-500" },
-        { name: "CSS3", level: 90, color: "bg-gradient-to-r from-pink-400 to-purple-500" },
-        { name: "Git & GitHub", level: 85, color: "bg-gradient-to-r from-gray-600 to-gray-800" },
-        { name: "GitHub Actions", level: 80, color: "bg-gradient-to-r from-blue-600 to-indigo-700" }
-      ]
-    },
-    {
-      title: "Mobile & APIs",
-      icon: Smartphone,
-      color: "from-green-400 to-teal-500",
-      skills: [
-        { name: "React Native", level: 95, color: "bg-gradient-to-r from-green-400 to-emerald-500" },
-        { name: "Native Module Integration", level: 85, color: "bg-gradient-to-r from-cyan-400 to-blue-600" },
-        { name: "API Integration", level: 90, color: "bg-gradient-to-r from-blue-500 to-indigo-500" },
-        { name: "Firebase", level: 85, color: "bg-gradient-to-r from-yellow-400 to-orange-500" },
-        { name: "Postman", level: 88, color: "bg-gradient-to-r from-orange-400 to-red-500" },
-        { name: "JWT Auth", level: 85, color: "bg-gradient-to-r from-red-500 to-pink-500" }
-      ]
-    },
-    {
-      title: "Backend & Database",
-      icon: Database,
-      color: "from-purple-500 to-pink-500",
-      skills: [
-        { name: "Node.js", level: 85, color: "bg-gradient-to-r from-green-400 to-emerald-500" },
-        { name: "Express.js", level: 82, color: "bg-gradient-to-r from-gray-400 to-slate-500" },
-        { name: "MongoDB", level: 85, color: "bg-gradient-to-r from-green-500 to-teal-500" },
-        { name: "PostgreSQL", level: 75, color: "bg-gradient-to-r from-blue-500 to-cyan-600" },
-        { name: "Android Studio", level: 80, color: "bg-gradient-to-r from-green-500 to-emerald-400" },
-        { name: "Expo CLI", level: 90, color: "bg-gradient-to-r from-gray-200 to-gray-400" }
-      ]
-    }
-  ];
-
-  const achievements = [
-    {
-      icon: Award,
-      title: "3+ Years Experience",
-      description: "Full-stack development",
-      color: "from-yellow-400 to-orange-500"
-    },
-    {
-      icon: TrendingUp,
-      title: "30+ Projects",
-      description: "Successfully delivered",
-      color: "from-green-400 to-emerald-500"
-    },
-    {
-      icon: Zap,
-      title: "Cross-Platform",
-      description: "Mobile & Web expertise",
-      color: "from-purple-400 to-pink-500"
-    }
-  ];
-
+export default function Skills() {
   return (
-    <section id="skills" className="py-20 relative overflow-hidden">
-      {/* Animated background particles */}
-      <div className="absolute inset-0 bg-gradient-to-r from-slate-900/50 via-purple-900/30 to-slate-900/50"></div>
-      <div className="absolute inset-0">
-        {backgroundParticles.map((particle) => (
-          <div
-            key={particle.id}
-            className="absolute w-1 h-1 bg-cyan-400/30 rounded-full animate-pulse"
-            style={{
-              left: `${particle.left}%`,
-              top: `${particle.top}%`,
-              animationDelay: `${particle.delay}s`,
-              animationDuration: `${particle.duration}s`,
-            }}
-          />
-        ))}
-      </div>
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-5xl md:text-6xl font-bold mb-4">
-            <span className="bg-gradient-to-r from-blue-300 via-indigo-300 to-violet-300 bg-clip-text text-transparent">
-              Technical Arsenal
-            </span>
-          </h2>
-          <div className="w-32 h-1 bg-gradient-to-r from-blue-500 via-indigo-500 to-violet-600 mx-auto mb-6 rounded-full"></div>
-          <p className="text-gray-300 max-w-2xl mx-auto text-lg">
-            🔥 Technologies I use to craft exceptional digital experiences
+    <section id="skills" className="border-t border-line bg-surface">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+        <div className="max-w-2xl">
+          <h2 className="text-4xl font-extrabold text-ink sm:text-5xl">What I work with</h2>
+          <p className="mt-4 text-lg leading-relaxed text-soft">
+            I take a product from architecture to Play Store release and web deployment. These are the
+            tools I use to do it.
           </p>
         </div>
 
-        {/* Achievement Stats */}
-        <div className="grid md:grid-cols-3 gap-6 mb-12">
-          {achievements.map((achievement, index) => (
-            <div
-              key={index}
-              className={`pro-card p-6 ${animateOnMount ? 'animate-fade-in-up' : 'opacity-0'
-                }`}
-              style={{ animationDelay: `${index * 0.2}s` }}
-            >
-              <div className="flex items-center space-x-4">
-                <div className={`w-12 h-12 bg-gradient-to-r ${achievement.color} rounded-xl flex items-center justify-center`}>
-                  <achievement.icon className="text-white" size={24} />
-                </div>
-                <div>
-                  <h3 className="text-white font-semibold text-lg">{achievement.title}</h3>
-                  <p className="text-gray-400 text-sm">{achievement.description}</p>
-                </div>
-              </div>
+        <div className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {skillGroups.map((group) => (
+            <div key={group.title} className="border-t-2 border-ink pt-4">
+              <h3 className="text-xl font-bold text-ink">{group.title}</h3>
+              <ul className="mt-4 space-y-2 text-[15px] text-ink/85">
+                {group.skills.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
 
-        {/* Skills Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {skillCategories.map((category, index) => (
-            <div
-              key={index}
-              className="group relative pro-card p-6 hover:transform hover:scale-105"
-            >
-              {/* Glassmorphism effect */}
-              <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-white/0 rounded-2xl"></div>
-
-              {/* Animated background */}
-              <div className={`absolute inset-0 bg-gradient-to-br ${category.color} opacity-0 group-hover:opacity-10 transition-opacity duration-500 rounded-2xl`}></div>
-
-              <div className="relative z-10">
-                <div className="flex items-center justify-center mb-6">
-                  <div className={`w-16 h-16 bg-gradient-to-r ${category.color} rounded-2xl flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300`}>
-                    <category.icon className="text-white" size={28} />
-                  </div>
-                </div>
-
-                <h3 className="text-2xl font-semibold text-white mb-6 text-center group-hover:text-blue-300 transition-colors">
-                  {category.title}
-                </h3>
-
-                <div className="space-y-4">
-                  {category.skills.map((skill, skillIndex) => (
-                    <div
-                      key={skillIndex}
-                      className="group/skill cursor-pointer"
-                      onMouseEnter={() => setHoveredSkill(`${index}-${skillIndex}`)}
-                      onMouseLeave={() => setHoveredSkill(null)}
-                    >
-                      <div className="flex justify-between mb-2">
-                        <span className="text-gray-300 text-sm font-medium group-hover/skill:text-white transition-colors">
-                          {skill.name}
-                        </span>
-                        <span className="text-blue-300 text-sm font-bold">
-                          {skill.level}%
-                        </span>
-                      </div>
-                      <div className="w-full bg-slate-700/50 rounded-full h-3 overflow-hidden backdrop-blur-sm">
-                        <div
-                          className={`${skill.color} h-3 rounded-full transition-all duration-1000 ease-out relative overflow-hidden`}
-                          style={{
-                            width: hoveredSkill === `${index}-${skillIndex}` ? `${skill.level}%` : '0%'
-                          }}
-                        >
-                          <div className="absolute inset-0 bg-white/20 animate-pulse"></div>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+        <div className="mt-16 grid gap-6 rounded-3xl bg-paper p-7 sm:grid-cols-[auto_1fr] sm:gap-10 sm:p-9">
+          <div className="flex items-start gap-3">
+            <MapPin size={20} className="mt-0.5 shrink-0 text-cobalt" aria-hidden="true" />
+            <div>
+              <h3 className="font-display text-lg font-bold text-ink">Based in</h3>
+              <p className="mt-1 text-[15px] text-ink/85">{profile.location}</p>
             </div>
-          ))}
-        </div>
-
-        {/* Core Competencies */}
-        <div className="mt-20">
-          <div className="text-center mb-12">
-            <h3 className="text-4xl font-bold mb-4">
-              <span className="bg-gradient-to-r from-blue-300 to-indigo-300 bg-clip-text text-transparent">
-                Core Competencies
-              </span>
-            </h3>
-            <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-indigo-600 mx-auto"></div>
           </div>
-          
-          <div className="flex flex-wrap justify-center gap-4">
-            {[
-              "Firebase Authentication",
-              "Firebase Analytics",
-              "Socket.io",
-              "Redux / Context API",
-              "Axios / Fetch API",
-              "Push Notification Handling",
-              "Mobile App Deployment",
-              "Google Play Store",
-              "Google AdMob Integration",
-              "Third-Party API Integration"
-            ].map((competency, idx) => (
-              <div 
-                key={idx}
-                className="px-6 py-3 bg-slate-800/40 backdrop-blur-sm border border-slate-700/50 rounded-full hover:border-blue-400/50 hover:bg-slate-700/50 transition-all duration-300 group cursor-default"
-              >
-                <span className="text-gray-300 group-hover:text-blue-300 font-medium transition-colors">
-                  {competency}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Call to Action */}
-        <div className="text-center mt-16">
-          <div className="bg-gradient-to-r from-blue-500/10 to-indigo-500/10 backdrop-blur-sm p-8 rounded-2xl border border-blue-400/20">
-            <h3 className="text-2xl font-bold text-white mb-4">
-              Ready to Build Something Amazing?
-            </h3>
-            <p className="text-gray-300 mb-6">
-              Let's collaborate and bring your ideas to life with cutting-edge technology
-            </p>
-            <button
-              onClick={() => scrollToSection('contact')}
-              className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-8 py-3 rounded-full font-semibold hover:from-blue-400 hover:to-indigo-500 transition-all duration-300 transform hover:scale-105">
-              Get In Touch
-            </button>
+          <div className="flex items-start gap-3">
+            <GraduationCap size={20} className="mt-0.5 shrink-0 text-cobalt" aria-hidden="true" />
+            <div>
+              <h3 className="font-display text-lg font-bold text-ink">Education</h3>
+              <ul className="mt-1 space-y-1 text-[15px] text-ink/85">
+                {education.map((e) => (
+                  <li key={e.title}>
+                    <span className="font-semibold">{e.title}</span>, {e.place}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>
-
-      <style jsx>{`
-        @keyframes fade-in-up {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        
-        @keyframes shimmer {
-          0% {
-            transform: translateX(-100%);
-          }
-          100% {
-            transform: translateX(100%);
-          }
-        }
-        
-        .animate-fade-in-up {
-          animation: fade-in-up 0.6s ease-out forwards;
-        }
-        
-        .animate-shimmer {
-          animation: shimmer 2s infinite;
-        }
-      `}</style>
     </section>
   );
-};
-
-export default Skills;
-
+}

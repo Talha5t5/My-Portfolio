@@ -1,123 +1,38 @@
+import { experiences } from '../data/site';
 
-import React from 'react';
-
-const Experience = () => {
-  const experiences = [
-  {
-    title: "Full Stack Mobile App Developer",
-    company: "VEEIVS",
-    location: "Islamabad, Pakistan",
-    period: "Dec 2025 – Present",
-    description: [
-      "Focused on developing full-stack, cross-platform mobile applications using React Native with custom native modules",
-      "Experienced in building scalable backend systems with Node.js, Express.js, and MongoDB",
-      "Skilled in deploying applications, managing environments through CLI tools, and delivering efficient, user-focused solutions"
-    ]
-  },
-  {
-    title: "Mobile App Developer",
-    company: "SLIPY TECHNOLOGIES PVT LMD",
-    location: "Islamabad, Pakistan",
-    period: "July 2025 – Dec 2025",
-    description: [
-      "Focused on developing full-stack, cross-platform mobile applications using React Native (Expo) with custom native modules",
-      "Built scalable backends with Node.js, Express.js, and MongoDB",
-      "Delivered efficient and user-focused solutions through modern development practices"
-    ]
-  },
-  {
-    title: "Full stack developer",
-    company: "SOFTWISE SOLUTION",
-    location: "Onsite",
-    period: "Oct 2024 – July 2025",
-    description: [
-      "Focused on developing high-performance, cross-platform mobile applications using React Native",
-      "Contributed to scalable solutions while collaborating with teams to deliver innovative, user-friendly mobile experiences",
-      "Gained hands-on experience in real-world app development and continuous learning"
-    ]
-  },
-  {
-    title: "Junior Frontend Developer",
-    company: "Outscalers",
-    location: "Remote",
-    period: "Jul 2024 – Sep 2024",
-    description: [
-      "Built responsive, mobile-first interfaces with seamless API integration",
-      "Implemented dynamic app functionality using modern frontend technologies"
-    ]
-  },
-  {
-    title: "App Developer Intern",
-    company: "Data App Studio",
-    location: "Onsite",
-    period: "Jan 2024 – May 2024",
-    description: [
-      "Developed front-end and mobile applications with a focus on responsive UI",
-      "Integrated RESTful APIs to ensure smooth, user-centric app workflows"
-    ]
-  },
-  {
-    title: "React Developer Intern",
-    company: "Green International",
-    location: "Onsite",
-    period: "Oct 2023 – Dec 2023",
-    description: [
-      "Contributed to React-based projects, developing and optimizing UI components",
-      "Adhered to clean code principles and collaborated via Git for version control"
-    ]
-  }
-];
-
-
+export default function Experience() {
   return (
-    <section id="experience" className="py-20">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="bg-gradient-to-r from-blue-300 to-indigo-300 bg-clip-text text-transparent">
-              Professional Experience
-            </span>
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-indigo-600 mx-auto"></div>
-        </div>
+    <section id="experience" className="border-t border-line">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+        <h2 className="text-4xl font-extrabold text-ink sm:text-5xl">Where I&apos;ve worked</h2>
 
-        <div className="max-w-4xl mx-auto">
-          <div className="relative">
-            {/* Timeline line */}
-            <div className="absolute left-4 md:left-1/2 transform md:-translate-x-px top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-500 to-indigo-600"></div>
-            
-            {experiences.map((exp, index) => (
-              <div key={index} className={`relative flex items-center mb-12 ${index % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
-                {/* Timeline dot */}
-                <div className="absolute left-4 md:left-1/2 transform -translate-x-1/2 w-4 h-4 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full border-4 border-slate-900"></div>
-                
-                {/* Content */}
-                <div className={`ml-12 md:ml-0 md:w-1/2 ${index % 2 === 0 ? 'md:pr-12' : 'md:pl-12'}`}>
-                  <div className="pro-card p-6">
-                    <div className="mb-4">
-                      <h3 className="text-xl font-semibold text-white mb-2">{exp.title}</h3>
-                      <h4 className="text-blue-300 font-medium">{exp.company}</h4>
-                      <div className="text-gray-400 text-sm mt-1">
-                        <span>{exp.location}</span> • <span>{exp.period}</span>
-                      </div>
-                    </div>
-                    <ul className="text-gray-300 space-y-2">
-                      {exp.description.map((item, i) => (
-                        <li key={i} className="flex items-start">
-                          <span className="w-2 h-2 bg-blue-300 rounded-full mt-2 mr-3 flex-shrink-0"></span>
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+        <ol className="mt-12">
+          {experiences.map((job, i) => {
+            const current = job.period.includes('Present');
+            return (
+              <li key={job.company} className="grid gap-x-10 md:grid-cols-[200px_minmax(0,1fr)]">
+                <p className="pb-2 pt-1 text-sm font-semibold text-soft md:pb-10 md:text-right">{job.period}</p>
+
+                <div className={`relative border-l-2 pb-10 pl-7 ${i === experiences.length - 1 ? 'border-transparent' : 'border-line'}`}>
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -left-[9px] top-1.5 h-4 w-4 rounded-full border-[3px] border-paper ${current ? 'live-dot bg-live' : 'bg-ink'}`}
+                  />
+                  <h3 className="text-2xl font-bold leading-tight text-ink">{job.company}</h3>
+                  <p className="mt-1 text-[15px] font-medium text-soft">
+                    {job.title}, {job.location}
+                  </p>
+                  <ul className="mt-4 max-w-2xl list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-ink/85 marker:text-line">
+                    {job.description.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );
-};
-
-export default Experience;
+}

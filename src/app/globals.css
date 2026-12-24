@@ -1,181 +1,196 @@
-
 @import "tailwindcss";
 
 @theme inline {
+  --color-paper: #eef1f7;
+  --color-surface: #ffffff;
+  --color-ink: #10162f;
+  --color-soft: #586080;
+  --color-line: #d5dae6;
+  --color-cobalt: #2540f5;
+  --color-cobalt-deep: #1a2db8;
+  --color-live: #12996b;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
-  --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@custom-variant dark (&:is(.dark *));
-
 :root {
-  --radius: 0.625rem;
-  --background: oklch(0.11 0.02 248);
-  --foreground: oklch(0.97 0.01 248);
-  --card: oklch(0.15 0.02 248);
-  --card-foreground: oklch(0.98 0.01 240);
-  --popover: oklch(0.15 0.02 248);
-  --popover-foreground: oklch(0.98 0.01 240);
-  --primary: oklch(0.66 0.16 255);
-  --primary-foreground: oklch(0.12 0.02 245);
-  --secondary: oklch(0.24 0.05 250);
-  --secondary-foreground: oklch(0.98 0.01 240);
-  --muted: oklch(0.18 0.03 248);
-  --muted-foreground: oklch(0.75 0.03 248);
-  --accent: oklch(0.30 0.06 258);
-  --accent-foreground: oklch(0.98 0.01 240);
-  --destructive: oklch(0.65 0.25 25);
-  --destructive-foreground: oklch(0.98 0.01 240);
-  --border: oklch(0.28 0.04 250);
-  --input: oklch(0.20 0.03 248);
-  --ring: oklch(0.66 0.16 255);
-  --sidebar: oklch(0.14 0.02 248);
-  --sidebar-foreground: oklch(0.95 0.01 240);
-  --sidebar-primary: oklch(0.70 0.25 280);
-  --sidebar-primary-foreground: oklch(0.05 0.02 240);
-  --sidebar-accent: oklch(0.18 0.04 255);
-  --sidebar-accent-foreground: oklch(0.95 0.01 240);
-  --sidebar-border: oklch(0.20 0.05 260);
-  --sidebar-ring: oklch(0.70 0.25 280);
+  --background: #eef1f7;
+  --foreground: #10162f;
+  --popover: #ffffff;
+  --popover-foreground: #10162f;
+  --border: #d5dae6;
+  --ring: #2540f5;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
-  }
-  
-  body {
-    @apply bg-background text-foreground font-sans antialiased;
-    background-image:
-      radial-gradient(circle at 10% 20%, oklch(0.30 0.08 255 / 0.22), transparent 32%),
-      radial-gradient(circle at 90% 10%, oklch(0.35 0.07 285 / 0.15), transparent 30%);
+    border-color: var(--border);
   }
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: #2540f5;
+    color: #fff;
   }
 }
 
-/* Custom animations and effects */
-@layer utilities {
-  .animate-gradient {
-    background-size: 400% 400%;
-    animation: gradient 8s ease infinite;
-  }
-
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  .animate-glow {
-    animation: glow 2s ease-in-out infinite alternate;
-  }
-
-  .glassmorphism {
-    backdrop-filter: blur(16px) saturate(180%);
-    background-color: oklch(0.1 0.02 240 / 0.75);
-    border: 1px solid oklch(0.3 0.1 260 / 0.125);
-  }
-
-  .section-surface {
-    @apply bg-slate-900/35 backdrop-blur-xl border border-white/10 rounded-2xl;
-  }
-
-  .pro-card {
-    @apply bg-slate-900/50 backdrop-blur-xl border border-slate-700/60 rounded-2xl transition-all duration-300;
-  }
-
-  .pro-card:hover {
-    @apply border-blue-400/40 -translate-y-1 shadow-xl shadow-blue-950/40;
-  }
-
-  .hero-orb {
-    animation: soft-float 10s ease-in-out infinite;
-  }
-
-  .animate-enter {
-    animation: fade-up 0.8s ease both;
-  }
+/* The one orchestrated moment: app icons land on the phone at page load. */
+@keyframes icon-land {
+  from { opacity: 0; transform: translateY(14px) scale(0.6); }
+  60% { opacity: 1; transform: translateY(-3px) scale(1.06); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-@keyframes gradient {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
+.icon-land {
+  animation: icon-land 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
+@keyframes pulse-live {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(18 153 107 / 0.45); }
+  50% { box-shadow: 0 0 0 6px rgb(18 153 107 / 0); }
 }
 
-@keyframes glow {
-  0% {
-    box-shadow: 0 0 5px oklch(0.70 0.25 280 / 0.5);
-  }
-  100% {
-    box-shadow: 0 0 20px oklch(0.70 0.25 280 / 0.8), 0 0 30px oklch(0.65 0.30 300 / 0.6);
-  }
-}
-@keyframes bg-pan {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-.bg-animate-pan {
-  background: linear-gradient(115deg, #0b1223, #0f1d3a, #131a2d, #0b1223);
-  background-size: 280% 280%;
-  animation: bg-pan 18s ease infinite;
+.live-dot {
+  animation: pulse-live 2.4s ease-in-out infinite;
 }
 
-@keyframes soft-float {
-  0%, 100% { transform: translateY(0px) scale(1); opacity: 0.7; }
-  50% { transform: translateY(-12px) scale(1.04); opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .icon-land, .live-dot { animation: none; }
+  * { transition-duration: 0.01ms !important; }
 }
 
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(22px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Draws the eye to the swipe hint under the phone. */
+@keyframes swipe-nudge {
+  0%, 60%, 100% { transform: translateX(0); }
+  75% { transform: translateX(4px); }
+}
+
+.swipe-nudge {
+  animation: swipe-nudge 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swipe-nudge { animation: none; }
+}
+
+/* ---------- Contact section ---------- */
+
+/* Three blurred colour fields drift slowly behind the content. */
+.aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.75;
+  will-change: transform;
+}
+.aurora-a { width: 46rem; height: 46rem; left: -12rem; top: -16rem; background: #2540f5; animation: drift-a 16s ease-in-out infinite alternate; }
+.aurora-b { width: 34rem; height: 34rem; right: -8rem; top: 20%; background: #7a4ce0; animation: drift-b 20s ease-in-out infinite alternate; }
+.aurora-c { width: 30rem; height: 30rem; left: 30%; bottom: -16rem; background: #0e9f8e; opacity: 0.5; animation: drift-c 24s ease-in-out infinite alternate; }
+
+@keyframes drift-a { to { transform: translate(14rem, 8rem) scale(1.15); } }
+@keyframes drift-b { to { transform: translate(-12rem, 6rem) scale(0.85); } }
+@keyframes drift-c { to { transform: translate(8rem, -10rem) scale(1.2); } }
+
+.contact-grid {
+  background-image: radial-gradient(rgb(255 255 255 / 0.16) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
+}
+
+.contact-spot {
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, -30%), rgb(255 255 255 / 0.14), transparent 65%);
+}
+
+/* Entrance: words rise out of their line, the rest fades up after. */
+.contact-stage .word-rise {
+  transform: translateY(115%);
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.contact-stage.in-view .word-rise { transform: none; }
+
+.contact-stage .reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.contact-stage.in-view .reveal { opacity: 1; transform: none; }
+
+/* Slow rotating light around the form card. */
+@property --spin {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.card-glow::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 1.95rem;
+  background: conic-gradient(from var(--spin), #2540f5, #7a4ce0, #0e9f8e, #ffffff, #2540f5);
+  filter: blur(14px);
+  opacity: 0.75;
+  animation: spin-glow 7s linear infinite;
+}
+@keyframes spin-glow { to { --spin: 360deg; } }
+
+/* Send button: a light sweep on hover, and the plane leaves while sending. */
+.send-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+.send-btn:hover .send-shine { transform: translateX(120%); transition: transform 0.8s ease; }
+
+@keyframes plane-fly {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  45% { transform: translate(46px, -30px) rotate(-12deg); opacity: 0; }
+  46% { transform: translate(-46px, 30px) rotate(-12deg); opacity: 0; }
+  100% { transform: translate(0, 0) rotate(0); opacity: 1; }
+}
+.plane-fly { animation: plane-fly 1.1s ease-in-out infinite; }
+
+/* Success tick draws itself. */
+.check-ring { stroke-dasharray: 227; stroke-dashoffset: 227; animation: draw 0.6s ease-out forwards; transform: rotate(-90deg); transform-origin: center; }
+.check-mark { stroke-dasharray: 50; stroke-dashoffset: 50; animation: draw 0.35s 0.5s ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora, .card-glow::before, .plane-fly { animation: none; }
+  .contact-stage .word-rise, .contact-stage .reveal { opacity: 1; transform: none; }
+  .check-ring, .check-mark { animation: none; stroke-dashoffset: 0; }
 }
