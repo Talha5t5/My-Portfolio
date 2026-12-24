@@ -35,7 +35,7 @@ export const metadata = {
   openGraph: {
     title: "Rana Talha| Portfolio",
     description:
-      "Full stack mobile and web developer. React Native, Next.js and Node.js, with 7 apps live on Google Play.",
+      "Full stack mobile and web developer. React Native, Next.js and Node.js, with 25+ apps built and 7 live on Google Play.",
     url: "https://my-portfolio-wine-omega-55.vercel.app/",
     siteName: "Rana TalhaPortfolio",
     images: [
@@ -49,7 +49,7 @@ export const metadata = {
     locale: "en_US",
     type: "website",
   },
-  description: "Rana Talha — full stack mobile and web developer. React Native, Next.js and Node.js, with 7 apps live on Google Play.",
+  description: "Rana Talha — full stack mobile and web developer. React Native, Next.js and Node.js, with 25+ apps built and 7 live on Google Play.",
 };
 
 export default function RootLayout({ children }) {

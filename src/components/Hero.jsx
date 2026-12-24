@@ -15,7 +15,7 @@ export default function Hero() {
           I build mobile apps, websites and the backends behind them.
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-soft">
-          Three years across the whole stack: {apps.length} React Native apps live on
+          Three years across the whole stack: 25+ apps built, {apps.length} of them live on
           Google Play, client websites in Next.js, and Node.js APIs on MongoDB and
           PostgreSQL. Every icon on this phone is real work. Swipe the screen for my websites and GitHub projects, and tap any icon to open it.
         </p>
